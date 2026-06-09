@@ -1,0 +1,58 @@
+1. Data ingestion
+	Input: Tweet Sentiment Data 	https://www.kaggle.com/datasets/datatattle/covid-19-nlp-text-	classification?select=Corona_NLP_train.csv  
+	Load into Pandas DataFrame.
+2. Preprocessing
+	Normalize (lowercase).
+	Remove HTML tags, URLs, and non-printable chars.
+	Remove or preserve punctuation depending on model 
+	Tokenization 
+	Label Encoding
+3. Embeddings / Vectorization
+	Keras Tokenizer
+	BERT Embedding
+4. Data Visualization 
+	Distribution of Sentiment Types
+	Wordcloud
+5. Data Balancing
+	Random Oversampling, Random Undersampling
+6. Feature Extraction and  Data Splitting to train and test
+7. Models
+	Baseline Models 
+		BERT 
+			with No Sampling
+			With Random Oversampling
+			With Random Undersampling
+		BiLSTM
+		BiGRU
+		LSTM
+		GRU
+	Extension
+		LSTM + GRU
+		Enhanced Bert (added Dropout layers to increase the more performance)
+8. Evaluation
+	Evaluate on test set using:
+			Accuracy, Precision, Recall, F1-score, 
+			Confusion matrix to see false positives & negatives.
+	XAI - LIME
+9. Save Artifacts
+	Save the best performing model using Joblib..
+10. Flask Deployment
+	Build Flask app with:
+		Upload text / input form
+		Load pre-trained model
+		Run preprocessing + embedding
+		Predict class 
+		Along with topic modelling used to extract top words
+	Return results on web page (class label + confidence scores)
+
+Extension: 
+
+The author mentioned to analysis corona based tweet sentiment analysis using BERT with three sampling scenarios and compared with deep learning models
+As extension we used  LSTM + GRU, Enhanced Bert (added the additional drop out layers to make model train more accurate)
+
+Additionally, we integrated Explainable AI techniques, specifically LIME, to provide clear insights into feature importance, thereby enhancing model interpretability and supporting more informed and transparent clinical decision-making.
+
+Along with this extension we used Flask Framework for UI for user provides input for prediction and topic modelling using trained models for dataset
+
+
+Note: we tried previous extensions which we mentioned earlier, it got less performance not crossing 50%. Ensemble of LSTM + GRU, BERT embedding LSTM these got less performance so we removed it.
